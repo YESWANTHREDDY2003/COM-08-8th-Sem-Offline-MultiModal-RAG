@@ -1,0 +1,38 @@
+# Core Language Model & RAG Framework
+langchain
+langchain-core
+langchain-community
+
+# Vector Database
+chromadb
+faiss-cpu
+
+# Embeddings & NLP
+sentence-transformers
+tiktoken
+
+# Document Loaders & Processing
+pypdf
+unstructured
+unstructured[pdf]
+unstructured[docx]
+
+# Image & Multimodal Support
+pillow
+opencv-python
+pytesseract
+
+# Data Handling & Utilities
+numpy
+pandas
+scikit-learn
+
+# Environment & Configuration
+python-dotenv
+
+# UI (Optional)
+streamlit
+gradio
+
+# Logging & Progress
+tqdm
