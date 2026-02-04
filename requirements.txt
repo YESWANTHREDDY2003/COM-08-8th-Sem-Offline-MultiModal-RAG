@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Core Language Model & RAG Framework
 langchain
 langchain-core
@@ -36,3 +37,20 @@ gradio
 
 # Logging & Progress
 tqdm
+=======
+fastapi
+uvicorn
+chromadb
+sentence-transformers
+torch
+transformers
+pypdf
+python-docx
+pillow
+pytesseract
+openai-whisper
+numpy
+python-multipart
+streamlit
+
+>>>>>>> a601abb (Update .gitignore to ignore data and vector DB)

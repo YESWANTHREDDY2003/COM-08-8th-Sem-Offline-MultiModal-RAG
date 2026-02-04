@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # COM-08-8th-Sem-Offline-MultiModal-RAG
 “An offline multimodal Retrieval-Augmented Generation (RAG) system using LLMs to ingest, index, and semantically query documents, images, and audio within a unified retrieval framework. Designed for privacy-preserving, local execution without reliance on cloud services.”
 
@@ -87,4 +88,159 @@ The system is designed for **offline operation**. All embeddings, vector indices
 ---
 
 This repository represents an **academic prototype under active development**.
+=======
+## Multimodal Offline RAG System
+
+This project is a **multimodal Retrieval-Augmented Generation (RAG) system** designed to work **completely offline**. It can ingest, index, and query:
+
+- **Documents**: PDF, DOCX
+- **Images**: (screenshots, scanned pages, etc.)
+- **Audio / Voice recordings**: converted to text via local speech-to-text
+
+The system uses a local Large Language Model (LLM) plus local embedding models to perform **semantic retrieval** and generate answers grounded in your own data.
+
+### High-Level Architecture
+
+- **Ingestion layer**
+  - Extracts raw content from PDFs, DOCX, images, and audio.
+  - Normalizes everything into text segments (chunks) with metadata (source file, page, timestamp, modality).
+
+- **Embedding & Indexing layer**
+  - Computes **text embeddings** for all chunks using a local embedding model.
+  - Stores vectors and metadata in a local **vector database** (e.g. Chroma / FAISS).
+  - Optionally stores **image embeddings** (CLIP) and audio embeddings for richer multimodal search.
+
+- **Query & RAG layer**
+  - Accepts a natural language query.
+  - Encodes the query into an embedding and performs **semantic search** over the vector index.
+  - Feeds retrieved chunks plus the user question into a **local LLM** to generate an answer with citations (which chunks/files were used).
+
+### Suggested Tech Stack (Offline-Friendly)
+
+- **Language**: Python 3.10+
+- **Backend API**: FastAPI + Uvicorn
+- **Vector DB**: ChromaDB (embedded) or FAISS
+- **Text embeddings**: `sentence-transformers` (e.g. `all-MiniLM-L6-v2`) running locally
+- **LLM (offline)**:
+  - Via `ollama` (e.g. `llama3`, `mistral`) or
+  - Via `llama-cpp-python` with a GGUF model file
+- **PDF parsing**: `pypdf`
+- **DOCX parsing**: `python-docx`
+- **OCR for images**: `pytesseract` + Tesseract (system dependency)
+- **Speech-to-text**: `openai-whisper` (runs locally, needs ffmpeg)
+
+You can simplify for your final year project by:
+
+- Starting with **PDF + DOCX + audio → text** (via Whisper) only.
+- Treating images as either:
+  - PDFs with embedded text, or
+  - OCR → text, then index as normal text.
+
+### Project Structure
+
+```text
+multimodal_rag/
+  app/
+    main.py              # FastAPI entrypoint (ingestion + query endpoints)
+    config.py            # Paths, model names, settings
+    ingestion/
+      __init__.py
+      pdf_loader.py
+      docx_loader.py
+      image_loader.py
+      audio_loader.py
+      chunking.py
+    indexing/
+      __init__.py
+      vector_store.py    # Chroma/FAISS wrapper
+      embeddings.py      # Text/image/audio embeddings
+    rag/
+      __init__.py
+      retriever.py       # Semantic search across indices
+      llm.py             # Local LLM wrapper (Ollama / llama.cpp)
+      pipeline.py        # End-to-end RAG orchestration
+  requirements.txt
+  README.md
+```
+
+### How to Run (Offline)
+
+1. **Create a virtual environment**
+
+   ```bash
+   cd multimodal_rag  # or the project root
+   python -m venv .venv
+   source .venv/bin/activate  # on Windows: .venv\\Scripts\\activate
+   ```
+
+2. **Install Python dependencies**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+   - For **Whisper**, you also need `ffmpeg` installed on your system.
+   - For **image OCR**, you need **Tesseract** installed and available on the PATH.
+
+3. **Set up a local LLM**
+
+   Easiest option is **Ollama**:
+
+   - Install Ollama (`https://ollama.com`).
+   - Pull a model, for example:
+
+     ```bash
+     ollama pull llama3
+     ```
+
+   - Make sure `LLM_BACKEND="ollama"` and `LLM_MODEL_NAME="llama3"` in `config.py`.
+
+4. **Run the FastAPI server**
+
+   ```bash
+   uvicorn multimodal_rag.app.main:app --reload
+   ```
+
+   The API will be available at `http://localhost:8000`.
+
+5. **Test ingestion**
+
+   - Send a `POST` request to `http://localhost:8000/ingest` with a file:
+     - Form field name: `file`
+     - Optional field: `modality` in `{"pdf","docx","image","audio"}`. If omitted, it is inferred from the extension.
+
+   Example using `curl`:
+
+   ```bash
+   curl -X POST "http://localhost:8000/ingest" \
+     -F "file=@/path/to/document.pdf"
+   ```
+
+6. **Ask a question (RAG query)**
+
+   - Send a `POST` request to `http://localhost:8000/query` with form fields:
+     - `question`: your natural language question
+     - `top_k` (optional): number of retrieved chunks (default 5)
+     - `modality` (optional): filter by `"pdf"`, `"docx"`, `"image"`, `"audio"`
+
+   Example:
+
+   ```bash
+   curl -X POST "http://localhost:8000/query" \
+     -F "question=What does this document say about the evaluation metric?" \
+     -F "top_k=5"
+   ```
+
+### How This Fits a Final-Year Project
+
+- **Research aspects**:
+  - Compare different embedding models and chunking strategies.
+  - Evaluate retrieval quality for different modalities.
+  - Experiment with late-fusion or modality-specific re-ranking.
+- **Engineering aspects**:
+  - Clean architecture with clear layers (ingestion, indexing, RAG).
+  - Fully offline setup with local models and storage.
+  - Scope to add a simple web UI on top of the FastAPI backend.
+
+>>>>>>> a601abb (Update .gitignore to ignore data and vector DB)
 

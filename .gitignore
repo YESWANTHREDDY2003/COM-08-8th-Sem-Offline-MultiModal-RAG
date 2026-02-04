@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Mac
+.DS_Store
+
+# Data & vector stores (DO NOT COMMIT)
+data/
+chroma.sqlite3
+*.bin
+*.sqlite3
+
+# Images & documents
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.docx
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
